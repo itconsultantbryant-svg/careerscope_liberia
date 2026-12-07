@@ -2,13 +2,143 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/assets/careerscope_logo.jpeg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/assets/careerscope_logo.png" fetchpriority="high" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#136c43" />
     <meta name="description" content="CareerScope - Career Counseling Platform for Liberian High School Students" />
     <title>CareerScope - Your Future Starts Here</title>
+    <style>
+      html, body { margin: 0; }
+      #app-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 32%, #ffffff 0%, #f2f8ff 52%, #e3eefc 100%);
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 360ms ease, visibility 360ms ease;
+      }
+      #app-splash.splash-hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #app-splash .splash-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.15rem;
+        padding: 2rem;
+        text-align: center;
+      }
+      #app-splash .splash-logo {
+        width: min(68vw, 320px);
+        height: auto;
+        animation: splash-in 550ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        filter: drop-shadow(0 10px 24px rgba(19, 108, 67, 0.12));
+      }
+      #app-splash .splash-tagline {
+        margin: 0;
+        color: #475569;
+        font: 500 clamp(0.9rem, 2.6vw, 1.05rem)/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        letter-spacing: 0.01em;
+        animation: splash-in 600ms 80ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      #app-splash .splash-progress {
+        width: min(52vw, 180px);
+        height: 4px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #dbeafe;
+      }
+      #app-splash .splash-progress span {
+        display: block;
+        width: 38%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #1b6dc1, #3cae4a);
+        animation: splash-slide 1150ms ease-in-out infinite;
+      }
+      @keyframes splash-in {
+        from { opacity: 0; transform: translateY(10px) scale(0.97); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes splash-slide {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(380%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #app-splash,
+        #app-splash .splash-logo,
+        #app-splash .splash-tagline,
+        #app-splash .splash-progress span {
+          animation: none !important;
+          transition: none !important;
+        }
+        #app-splash .splash-progress span { width: 100%; }
+      }
+    </style>
   </head>
   <body>
+    <div id="app-splash" role="status" aria-live="polite" aria-label="Loading CareerScope">
+      <div class="splash-inner">
+        <img
+          src="/assets/careerscope_logo.png"
+          alt=""
+          width="868"
+          height="336"
+          class="splash-logo"
+        />
+        <p class="splash-tagline">Career guidance for Liberia&rsquo;s next generation</p>
+        <div class="splash-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
     <div id="root"></div>
+    <script>
+      (function () {
+        var splash = document.getElementById('app-splash');
+        if (!splash) return;
+
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var minimumVisibleMs = 900;
+        var fadeMs = reduceMotion ? 0 : 360;
+        var startedAt = window.performance && performance.now ? performance.now() : Date.now();
+        var dismissing = false;
+
+        function now() {
+          return window.performance && performance.now ? performance.now() : Date.now();
+        }
+
+        function remove() {
+          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+        }
+
+        var safetyTimer = window.setTimeout(function () {
+          window.__careerscopeSplash.dismiss(true);
+        }, 10000);
+
+        window.__careerscopeSplash = {
+          dismiss: function (immediate) {
+            if (dismissing) return;
+            dismissing = true;
+            window.clearTimeout(safetyTimer);
+
+            var elapsed = now() - startedAt;
+            var wait = immediate ? 0 : Math.max(0, minimumVisibleMs - elapsed);
+            window.setTimeout(function () {
+              splash.classList.add('splash-hide');
+              window.setTimeout(remove, fadeMs);
+            }, wait);
+          }
+        };
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

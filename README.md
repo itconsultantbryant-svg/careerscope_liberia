@@ -3,7 +3,7 @@
 Career guidance, counselor learning support, community and subscriptions for
 Liberian students.
 
-**Live:** https://careerscope-liberia.vercel.app
+**Live:** https://careerscope.site
 
 ## Stack
 
@@ -84,6 +84,8 @@ are in ignored `server/.env.accounts.local`; do not publish that file.
 
 See **[DEPLOYMENT_STATUS.md](DEPLOYMENT_STATUS.md)** for migrations, environment
 variables, operational limitations, invoice email setup and deployment commands.
+For the generated production/preview templates, TURN server setup and remaining
+configuration steps, see **[CONFIGURATION_GUIDE.md](CONFIGURATION_GUIDE.md)**.
 
 ```sh
 npm test --prefix server

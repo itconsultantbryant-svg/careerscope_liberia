@@ -1,7 +1,7 @@
 import PDFDocument from 'pdfkit';
 import { fileURLToPath } from 'node:url';
 
-const logo = fileURLToPath(new URL('../../client/public/assets/careerscope_logo.jpeg', import.meta.url));
+const logo = fileURLToPath(new URL('../../client/public/assets/careerscope_logo.png', import.meta.url));
 export function renderBillingPdf({ title, reference, status, currency, rows, date, term, company }) {
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({ size: 'A4', margin: 45, info: { Title: `${title} ${reference}` }, compress: false });

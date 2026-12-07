@@ -1,6 +1,6 @@
 # CareerScope account access
 
-Production: https://careerscope-liberia.vercel.app/login
+Production: https://careerscope.site/login
 
 | Role | Email |
 | --- | --- |

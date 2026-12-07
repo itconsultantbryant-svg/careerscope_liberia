@@ -190,7 +190,7 @@ export default function Home() {
               className="flex justify-center mb-8"
             >
               <img 
-                src="/assets/careerscope_logo.jpeg" 
+                src="/assets/careerscope_logo_light.png"
                 alt="CareerScope Logo" 
                 className="h-32 w-auto object-contain drop-shadow-2xl"
                 style={{ display: 'block', maxHeight: '128px' }}

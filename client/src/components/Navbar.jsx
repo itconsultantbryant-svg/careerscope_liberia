@@ -35,7 +35,7 @@ export default function Navbar({ showSidebarToggle = false, sidebarOpen = false,
             )}
             <Link to="/" className="flex items-center space-x-3">
               <img 
-                src="/assets/careerscope_logo.jpeg" 
+                src="/assets/careerscope_logo.png"
                 alt="CareerScope Logo" 
                 className="h-10 w-auto object-contain"
                 style={{ display: 'block', maxHeight: '40px' }}

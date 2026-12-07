@@ -9,7 +9,7 @@ const router=express.Router();
 router.use(authenticate);
 const ref=(prefix)=>`${prefix}-${randomUUID().toUpperCase()}`;
 const term='Academic year (12 months from approval)';
-const company=()=>JSON.stringify({name:process.env.COMPANY_NAME||'CareerScope',address:process.env.COMPANY_ADDRESS||'Sinkor, Monrovia, Liberia',logo:process.env.COMPANY_LOGO_URL||'/assets/careerscope_logo.jpeg'});
+const company=()=>JSON.stringify({name:process.env.COMPANY_NAME||'CareerScope',address:process.env.COMPANY_ADDRESS||'Sinkor, Monrovia, Liberia',logo:process.env.COMPANY_LOGO_URL||'/assets/careerscope_logo.png'});
 const amount=()=>Number(process.env.SUBSCRIPTION_AMOUNT_MINOR||2000);
 const currency=()=>process.env.SUBSCRIPTION_CURRENCY||'USD';
 function items(input) {

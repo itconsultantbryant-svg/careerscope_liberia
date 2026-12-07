@@ -119,7 +119,7 @@ export default function Login() {
               <div>
                 <div className="flex flex-col items-center mb-6">
                   <img 
-                    src="/assets/careerscope_logo.jpeg" 
+                    src="/assets/careerscope_logo.png"
                     alt="CareerScope Logo" 
                     className="h-16 w-auto mb-4 object-contain"
                     style={{ display: 'block', maxHeight: '64px' }}
@@ -209,7 +209,7 @@ export default function Login() {
               <div>
                 <div className="flex flex-col items-center mb-6">
                   <img 
-                    src="/assets/careerscope_logo.jpeg" 
+                    src="/assets/careerscope_logo.png"
                     alt="CareerScope Logo" 
                     className="h-16 w-auto mb-4 object-contain"
                     style={{ display: 'block', maxHeight: '64px' }}

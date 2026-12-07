@@ -9,7 +9,7 @@ router.use(authenticate);
 const ref = (prefix) => `${prefix}-${randomUUID().toUpperCase()}`;
 const currencies = ['USD', 'LRD'];
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-const company = () => ({ name: process.env.COMPANY_NAME || 'CareerScope', address: process.env.COMPANY_ADDRESS || 'Sinkor, Monrovia, Liberia', logo: process.env.COMPANY_LOGO_URL || '/assets/careerscope_logo.jpeg' });
+const company = () => ({ name: process.env.COMPANY_NAME || 'CareerScope', address: process.env.COMPANY_ADDRESS || 'Sinkor, Monrovia, Liberia', logo: process.env.COMPANY_LOGO_URL || '/assets/careerscope_logo.png' });
 const planAmount = () => Number(process.env.SUBSCRIPTION_AMOUNT_MINOR || 2000);
 const planCurrency = () => process.env.SUBSCRIPTION_CURRENCY || 'USD';
 const term = 'Academic year (12 months from approval)';

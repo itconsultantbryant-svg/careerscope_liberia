@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { SocketProvider } from './context/SocketContext';
@@ -333,9 +333,21 @@ function AppRoutes() {
   );
 }
 
+function SplashGate() {
+  const { loading } = useAuth();
+
+  useEffect(() => {
+    if (loading) return;
+    if (window.__careerscopeSplash) window.__careerscopeSplash.dismiss();
+  }, [loading]);
+
+  return null;
+}
+
 function App() {
   return (
     <AuthProvider>
+      <SplashGate />
       <SocketProvider>
         <Router
           future={{

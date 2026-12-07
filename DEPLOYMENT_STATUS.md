@@ -2,8 +2,8 @@
 
 ## Live resources
 
-- Production: https://careerscope-liberia.vercel.app
-- Health: https://careerscope-liberia.vercel.app/api/health
+- Production: https://careerscope.site
+- Health: https://careerscope.site/api/health
 - Vercel project: `careerscope-liberia`, Hobby plan.
 - Neon project: `careerscope` (`red-dawn-20317762`), free plan, AWS us-east-1,
   PostgreSQL 17, fixed 0.25 CU.
