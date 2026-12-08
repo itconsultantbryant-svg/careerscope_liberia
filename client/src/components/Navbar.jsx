@@ -53,8 +53,14 @@ export default function Navbar({ showSidebarToggle = false, sidebarOpen = false,
             <Link to="/" className="text-gray-700 hover:text-primary-600 font-medium">
               Home
             </Link>
+            <Link to="/how-it-works" className="text-gray-700 hover:text-primary-600 font-medium">
+              How It Works
+            </Link>
             <Link to="/careers" className="text-gray-700 hover:text-primary-600 font-medium">
               Careers
+            </Link>
+            <Link to="/about" className="text-gray-700 hover:text-primary-600 font-medium">
+              About Us
             </Link>
             {user && (
               <>
@@ -126,11 +132,25 @@ export default function Navbar({ showSidebarToggle = false, sidebarOpen = false,
                 Home
               </Link>
               <Link
+                to="/how-it-works"
+                className="block text-gray-700 hover:text-primary-600 font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                How It Works
+              </Link>
+              <Link
                 to="/careers"
                 className="block text-gray-700 hover:text-primary-600 font-medium"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Careers
+              </Link>
+              <Link
+                to="/about"
+                className="block text-gray-700 hover:text-primary-600 font-medium"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                About Us
               </Link>
               {user && (
                 <>

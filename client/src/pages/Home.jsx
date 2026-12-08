@@ -5,6 +5,7 @@ import { ArrowRight, GraduationCap, Users, BookOpen, Heart, Target, TrendingUp, 
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ImageCarousel from '../components/ImageCarousel';
+import ProductDemo from '../components/ProductDemo';
 import api from '../utils/api';
 
 // Import images
@@ -304,6 +305,34 @@ export default function Home() {
           >
             <ImageCarousel images={slidingImages} autoPlayInterval={5000} />
           </motion.div>
+        </div>
+      </section>
+
+      {/* How It Works Demo */}
+      <section className="py-20 bg-slate-50 border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10"
+          >
+            <div className="max-w-3xl">
+              <p className="text-primary-600 font-semibold uppercase tracking-wide text-sm mb-3">How it works</p>
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">See how students use CareerScope</h2>
+              <p className="text-gray-600 text-lg md:text-xl">
+                Watch the full journey — from creating an account to booking a counselor and joining a live one-on-one session.
+              </p>
+            </div>
+            <Link
+              to="/how-it-works"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary-700 font-semibold rounded-full border-2 border-primary-600 hover:bg-primary-50 transition-colors self-start"
+            >
+              View full guide
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+          </motion.div>
+          <ProductDemo />
         </div>
       </section>
 

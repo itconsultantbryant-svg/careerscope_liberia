@@ -21,6 +21,8 @@ const Classroom = lazy(() => import('./pages/Classroom'));
 const Archive = lazy(() => import('./pages/Archive'));
 const AICounselors = lazy(() => import('./pages/AICounselors'));
 const Management = lazy(() => import('./pages/Management'));
+const HowItWorks = lazy(() => import('./pages/HowItWorks'));
+const About = lazy(() => import('./pages/About'));
 
 function RouteLoader() {
   return (
@@ -63,6 +65,8 @@ function AppRoutes() {
       <Route path="/login" element={user ? <Navigate to={`/${user.role}/dashboard`} replace /> : <Login />} />
       <Route path="/careers" element={<Careers />} />
       <Route path="/careers/:id" element={<CareerDetail />} />
+      <Route path="/how-it-works" element={<HowItWorks />} />
+      <Route path="/about" element={<About />} />
       
       {/* Student Routes */}
       <Route
